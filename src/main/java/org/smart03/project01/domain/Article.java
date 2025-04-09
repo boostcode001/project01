@@ -1,0 +1,45 @@
+package org.smart03.project01.domain;
+
+import jakarta.persistence.*;
+import lombok.AccessLevel;
+import lombok.Builder;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import org.springframework.data.jpa.domain.support.AuditingEntityListener;
+
+import java.time.LocalDateTime;
+
+@EntityListeners(AuditingEntityListener.class)
+// p.131 [6.2] -> [6.2.2]
+@NoArgsConstructor(access = AccessLevel.PROTECTED) // Default Constructor
+@Getter
+@Entity // Entity로 지정하는 Annotation
+
+
+public class Article {
+
+  @Id
+  // PK가 자동 1씩 증가
+  @GeneratedValue(strategy= GenerationType.IDENTITY)
+
+  @Column(name="id", updatable = false)
+  private Long id;
+
+  @Column(name="title", nullable=false)
+  private String title;
+
+  @Column(name="content", nullable=false)
+  private String content;
+
+  @Builder
+  public Article(String title, String content) {
+    this.title = title;
+    this.content = content;
+  }
+
+  @Column(name="created_at")
+  private LocalDateTime createdAt;
+
+  @Column(name="updated_at")
+  private LocalDateTime updatedAt;
+}
