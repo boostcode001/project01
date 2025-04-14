@@ -22,7 +22,7 @@ public class BlogApiController {
   private final BlogService blogService; // Constructor Dependency Inject
 
   //[6.3.2]:1단계 : Blog 글 추가 Method() 작성
-  @PostMapping()
+  @PostMapping("/api/articles")
   // HTTP protocol 학습(중간고사: 문제4)
   // ResponseEntity를 학습하세요 (중간고사: 문제3)
   public ResponseEntity<Article> addArticle(@RequestBody AddArticleListRequest request) {
@@ -37,10 +37,7 @@ public class BlogApiController {
   //[6.4] -> [6.4.2] -> 2단계: Blog 글 전체 조회 Method()
   @GetMapping("/api/articles")
   public ResponseEntity<List<ArticleResponse>> findAllArticles() {
-    List<ArticleResponse> articles = blogService.findAll()
-        .stream()
-        .map(ArticleResponse::new)  // Method Reference
-        .toList();
+    List<ArticleResponse> articles = blogService.findAll().stream().map(ArticleResponse::new)  /* Method Reference*/.toList();
 
     return ResponseEntity.ok()
         .body(articles);
@@ -50,7 +47,7 @@ public class BlogApiController {
   // 1단계(?): AddResponse.java DTO - 02 사용
   // 2단계: findArticle() 추가
   @GetMapping("/api/articles/{id}")
-  public ResponseEntity<ArticleResponse> findArticle(@PathVariable Long id) {
+  public ResponseEntity<ArticleResponse> findArticle(@PathVariable("id") Long id) {
     Article article = blogService.findById(id);
     return ResponseEntity.ok()
         .body(new ArticleResponse(article));
