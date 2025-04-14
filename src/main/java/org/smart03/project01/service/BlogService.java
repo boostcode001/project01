@@ -1,9 +1,11 @@
 package org.smart03.project01.service;
 
+import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
 import org.smart03.project01.Repository.BlogRepository;
 import org.smart03.project01.domain.Article;
 import org.smart03.project01.dto.AddArticleListRequest;
+import org.smart03.project01.dto.UpdateArticleRequest;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -23,8 +25,32 @@ public class BlogService {
   public Article save(AddArticleListRequest request){
     return blogRepository.save(request.toEntity());
   }
-  // p.146 [6.4] -> [6.4.1] : 1 단계: findAll()
+
+  //[2-1]Blog 전체 조회: p.146 [6.4] -> [6.4.1] : 1 단계: findAll()
   public List<Article> findAll(){
     return blogRepository.findAll();
   }
+
+  //[2-2] Blog 한건 조회: 1 단계
+  //(중간고사 문제: 6) Optional<T>에 대하여 기술하시오.
+  public Article findById(Long id){
+    return blogRepository.findById(id)
+        .orElseThrow(() -> new IllegalArgumentException("ID가 존재하지 않습니다." + id));
+  }
+  //{3} Blog 글 삭제
+  public void delete(Long id){
+    blogRepository.deleteById(id);
+  }
+
+  //{4} Blog 글 수정
+  @Transactional
+  public Article update(Long id, UpdateArticleRequest request){
+    Article article = blogRepository.findById(id)
+        .orElseThrow(()-> new IllegalArgumentException("id가 존재하지 않습니다."+id));
+
+    article.update(request.getTitle(), request.getContent());
+
+    return article;
+  }
+
 }

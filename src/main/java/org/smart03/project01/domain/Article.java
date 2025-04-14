@@ -5,6 +5,8 @@ import lombok.AccessLevel;
 import lombok.Builder;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
+import org.springframework.data.annotation.CreatedDate;
+import org.springframework.data.annotation.LastModifiedDate;
 import org.springframework.data.jpa.domain.support.AuditingEntityListener;
 
 import java.time.LocalDateTime;
@@ -37,9 +39,17 @@ public class Article {
     this.content = content;
   }
 
+  //{4}-(1)Blog 글을 수정하는 method
+  public void update(String title, String content) {
+    this.title = title;
+    this.content = content;
+  }
+
+  @CreatedDate
   @Column(name="created_at")
   private LocalDateTime createdAt;
 
+  @LastModifiedDate
   @Column(name="updated_at")
   private LocalDateTime updatedAt;
 }
