@@ -14,6 +14,7 @@ import java.time.LocalDateTime;
 @EntityListeners(AuditingEntityListener.class)
 // p.131 [6.2] -> [6.2.2]
 @NoArgsConstructor(access = AccessLevel.PROTECTED) // Default Constructor
+//@AllArgsConstructor // constructor
 @Getter
 @Entity // Entity로 지정하는 Annotation
 
@@ -33,6 +34,7 @@ public class Article {
   @Column(name="content", nullable=false)
   private String content;
 
+  //p.132 [6.6.2] 1단계 : Builder Pattern으로 object 생성
   @Builder
   public Article(String title, String content) {
     this.title = title;

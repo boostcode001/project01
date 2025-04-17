@@ -12,7 +12,7 @@ import org.springframework.stereotype.Service;
 import java.util.List;
 
 @RequiredArgsConstructor
-
+// @Service Annotation은 해당 Class를 Bean으로 Servlet Container에 등록해준다.
 @Service
 public class BlogService {
 

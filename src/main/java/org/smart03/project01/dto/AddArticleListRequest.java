@@ -1,7 +1,7 @@
   package org.smart03.project01.dto;
 
   //[6.3]-> [6.3.1] 1단계:DTO-01
-  //Service Tier에서 request 받을 object를 생성하는 코드
+  //Service Tier에서 request 받을 object를 생성하는 코드(Control->Service)
 
   import lombok.AllArgsConstructor;
   import lombok.Getter;
