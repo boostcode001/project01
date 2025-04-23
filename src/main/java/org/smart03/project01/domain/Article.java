@@ -21,14 +21,14 @@ import java.time.LocalDateTime;
 
 public class Article {
 
-  @Id
-  // PK가 자동 1씩 증가
+  @Id //Id필드를 기본키로 지정
+  // PK가 자동 1씩 증가(pk=기본키)
   @GeneratedValue(strategy= GenerationType.IDENTITY)
 
   @Column(name="id", updatable = false)
   private Long id;
 
-  @Column(name="title", nullable=false)
+  @Column(name="title", nullable=false)//Title 이라는 not null 컬럼과 매핑
   private String title;
 
   @Column(name="content", nullable=false)

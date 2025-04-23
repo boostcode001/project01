@@ -16,7 +16,7 @@ import java.util.List;
 @Service
 public class BlogService {
 
- // @Autowired
+  // @Autowired
   private final BlogRepository blogRepository;
 
   //p.136[6.3.1] 1단계: DTO 작성 -> AddArticleListRequest.java
@@ -33,16 +33,17 @@ public class BlogService {
 
   //[2-2] Blog 한건 조회: 1 단계
   //(중간고사 문제: 6) Optional<T>에 대하여 기술하시오.
+  //예상치 못한 예를 제공되 메소드로 간단히 회피 즉 NULL값으로 발생할 수 있는 예외를 처리('<T>'는 Type의 약자)
   public Article findById(Long id){
     return blogRepository.findById(id)
         .orElseThrow(() -> new IllegalArgumentException("ID가 존재하지 않습니다." + id));
   }
-  //{3} Blog 글 삭제
+  //{3} Blog 글 삭제 (DELETE)
   public void delete(Long id){
     blogRepository.deleteById(id);
   }
 
-  //{4} Blog 글 수정
+  //{4} Blog 글  (UPDATE)
   @Transactional
   public Article update(Long id, UpdateArticleRequest request){
     Article article = blogRepository.findById(id)

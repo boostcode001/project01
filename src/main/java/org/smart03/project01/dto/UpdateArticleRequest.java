@@ -8,7 +8,7 @@ import lombok.NoArgsConstructor;
 @NoArgsConstructor
 @Getter
 
-//{4}-(1) - 2 단계
+//{4}-(1) - 2 단계: Blog 글 수정을 위한 DTO작성
 public class UpdateArticleRequest {
   private String title;
   private String content;
