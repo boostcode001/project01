@@ -43,7 +43,7 @@ public class BlogService {
     blogRepository.deleteById(id);
   }
 
-  //{4} Blog 글  (UPDATE)
+  //{4} Blog 글 수정 (UPDATE)
   @Transactional
   public Article update(Long id, UpdateArticleRequest request){
     Article article = blogRepository.findById(id)

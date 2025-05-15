@@ -37,4 +37,6 @@ dependencies {
 
 tasks.named('test') {
     useJUnitPlatform()
+    jvmArgs '-Xshare:off' //jvm 아규먼트 설정
 }
+
