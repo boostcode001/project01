@@ -58,7 +58,7 @@ public class BlogApiController {
   // 1단계(?) : AddResponse.java DTO - 02 사용
   // 2단계: findArticle() 추가 CRUD/READ의 한건조회
   @GetMapping("/api/articles/{id}")
-  public ResponseEntity<ArticleResponse> findArticle(@PathVariable("id") Long id) {
+  public ResponseEntity<ArticleResponse> findArticle(@PathVariable("id") long id) {
     Article article = blogService.findById(id);
     return ResponseEntity.ok()
         .body(new ArticleResponse(article));
@@ -66,7 +66,7 @@ public class BlogApiController {
 
   // 블로그 글 삭제 기능 추가 CRUD/DELETE
   @DeleteMapping("/api/article/{id}") // (id) → {id} 로 수정
-  public ResponseEntity<Void> deleteArticle(@PathVariable("id") Long id) {
+  public ResponseEntity<Void> deleteArticle(@PathVariable("id") long id) {
     blogService.delete(id);
     return ResponseEntity.ok()
         .build();
@@ -74,7 +74,7 @@ public class BlogApiController {
 
   //[[4]] 수정 CRUD/UPDATE
   @PutMapping("/api/articles/{id}")
-  public ResponseEntity<Article> updateArticle(@PathVariable("id") Long id, @RequestBody UpdateArticleRequest request) {
+  public ResponseEntity<Article> updateArticle(@PathVariable("id") long id, @RequestBody UpdateArticleRequest request) {
     Article updatedArticle = blogService.update(id, request);
 
     return ResponseEntity.ok().body(updatedArticle);

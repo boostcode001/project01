@@ -13,7 +13,7 @@ const createButton = Document.getElementById('create-btn')
 if(createButton){
     createButton.addEventListener('click',event =>{
         fetch('api/articles',{
-            method:'post',
+            method:'POST',
             headers: {
                 "Content-Type": "application/json",
             },
@@ -45,7 +45,7 @@ if(deleteButton){
     deleteButton.addEventListener('click',event=>{
         let id = document.getElementById('article-id').value;
         fetch('/api/articles/{id}', {
-            method:'Delete'
+            method:'DELETE'
         })
             .then(()=>{
                 alert('삭제가 완료되었습니다.');
@@ -53,6 +53,7 @@ if(deleteButton){
             })  //then() method
     });        //addEventListener() method
 } //if statement
+
 
 /*
 comparision Operator --> return boolean (true/false)

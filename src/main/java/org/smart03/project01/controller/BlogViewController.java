@@ -29,7 +29,7 @@ public class BlogViewController {
     return "articleList";
   }
   //[7-3]Blog 글 한건 목록 view 구현
-  @GetMapping("articles/{id}")
+  @GetMapping("/articles/{id}")
   public String getArticle(@PathVariable("id") Long id, Model model) {
     Article article = blogService.findById(id);
     model.addAttribute("article",new ArticleViewResponse(article));
