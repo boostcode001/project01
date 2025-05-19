@@ -19,7 +19,9 @@
 
 <div class="container">
         <!-- business Logic 추가-->
-    <button type="button" class=" btn btn-success">글 등록</button>
+    <button type="button" id="create-btn"
+            th:onclick="|localtion.href='@{/new-article}'|"
+            class=" btn btn-success">글 등록</button>
     <br>
     <br>
         <!-- 전체 목록 구현 -->
@@ -29,9 +31,9 @@
                 <div class="card-header" th:text${item.id}>
                 </div>
                 <div class="card-body">
-                    <h5 class="card-title"th:text=${item.title} >Title</h5>
-                    <p class="card-text" th:text=${item.content}>Content</p>
-                    <a href="@{/articles/{id}(id=$(item.id))}" class="btn btn-primary">보러가기</a>
+                    <h5 class="card-title"th:text="${item.title}" >Title</h5>
+                    <p class="card-text" th:text="${item.content}">Content</p>
+                    <a th:href="@{/articles/{id}(id=${item.id})}" class="btn btn-primary">보러가기</a>
                 </div>
             </div>
             <br>

@@ -8,6 +8,26 @@
 //Routing / Router(web) vs Router(network hardware)
 
 //[7-5]Create (블로그 작성)
+const createButton = Document.getElementById('create-btn')
+
+if(createButton){
+    createButton.addEventListener('click',event =>{
+        fetch('api/articles',{
+            method:'post',
+            headers: {
+                "Content-Type": "application/json",
+            },
+            body: JSON.stringify({
+                title: document.getElementById('title').value,
+                content:document.getElementById('content').value
+            })
+                .then(()=>{
+                    alert('등록이 완료되었습니다.!!');
+                    location.replace('/articles');
+                })  // then() method
+        })          //addEventListener() method
+    }) //if statement
+}
 
 //[7-6]Update (블로그 수정)
 
@@ -20,18 +40,25 @@
 // 변수 : const, let
 const deleteButton = document.getElementById('delete-btn');
 
+//Java Lambda Expression ->
 if(deleteButton){
     deleteButton.addEventListener('click',event=>{
-        let id = document.getElementById('article-id').value();
+        let id = document.getElementById('article-id').value;
         fetch('/api/articles/{id}', {
             method:'Delete'
         })
             .then(()=>{
                 alert('삭제가 완료되었습니다.');
                 location.replace('/articles');
-            })
-        {
+            })  //then() method
+    });        //addEventListener() method
+} //if statement
 
-        }
-    });
-}
+/*
+comparision Operator --> return boolean (true/false)
+>(gt),<(lt),<=,>=,==,===
+const smu01 = '333';    //string
+const smu02 = 333;      //number
+ (1) == console.log(smu01==smu02)   //true
+ (2) === console.log(smu01==smu02)  //false
+ */

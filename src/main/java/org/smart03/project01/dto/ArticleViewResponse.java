@@ -15,7 +15,7 @@ public class ArticleViewResponse {
   private String content;
   private LocalDateTime createdAt;
 
-  public ArticleResponse(Article article) {
+  public ArticleViewResponse(Article article) {
     this.id = article.getId();
     this.title = article.getTitle();
     this.content = article.getContent();

@@ -18,9 +18,11 @@ import java.util.List;
 public class BlogViewController {
   private final BlogService blogService;
 
+  //[7-2] Blog 글 목록 view 구현
   @GetMapping("/articles")
   public String getArticle(Model model) {
-    List<ArticleListViewResponse> articles = blogService.findAll().stream()
+    List<ArticleListViewResponse> articles = blogService.findAll()
+        .stream()
         .map(ArticleListViewResponse::new)
         .toList();
     model.addAttribute("articles", articles);
