@@ -1,6 +1,6 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
-<html lang="ko">
+<html xmlns:th="http://www.thymeleaf.org" lang="ko">
+
 <head>
   <meta charset="UTF-8">
   <!--오류있음-->
@@ -16,7 +16,7 @@
   <h4 class = "mb-3">블로그에 오신걸 환영합니다.</h4>
 </div>
 
-<div calss = "container mt-5">
+<div class = "container mt-5">
   <div class = "row">
     <div>
       <article>
@@ -24,21 +24,22 @@
         <header class="mb-4">
           <h1 class = "fw-boder mb-1" th:text="${article.title}"></h1>
           <div class = "text-muted fst-italic mb-2"
-               th:text="|Postef on ${#temporals.format(article.createdAt,'yyyy-MM-dd-HH-mm')}|"></div>
+               th:text="|Posted on ${#temporals.format(article.createdAt,'yyyy-MM-dd-HH-mm')}|"></div>
         </header>
         <section class = "mb-5">
-          <p class="fs-5 mb-4"th:text="${article.content}"></p>
+          <p class="fs-5 mb-4" th:text="${article.content}"></p>
         </section>
         <button type="button" id="modify-btn" class = "btn btn-primary"
         th:onclick="|location.href='@{/}'|">
           수정</button>  <!-- 11-1 1:58 --><!--뷰어에서 제일 에러가 많이 남-->
 
-        <button type="button" id = delete-btn
+        <button type="button" id = "delete-btn"
         class = "btn btn-danger btn-sm">삭제</button>
       </article>
     </div>
   </div>
 </div>
 
+<script src="js/articles.js"></script>
 </body>
 </html>

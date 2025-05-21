@@ -18,7 +18,7 @@
     <div class = "row">
       <div class="col-lg-8">
         <article>
-          <input type="hidden" id="article-id"th:value="${article.id}">
+          <input type="hidden" id="article-id" th:value="${article.id}">
           <header>
             <input type="text" class="form-control" placeholder="타이틀을 입력하세요.."
                    id = "title"th:value="${article.title}">
@@ -28,8 +28,10 @@
 
             </textarea>
           </section>
-          <button th:if="${article.id} != null" type="button" class = "btn btn-primary">수정</button>
-          <button th:if="${article.id} == null" type="button" class = "btn btn-success">등록</button>
+          <button th:if="${article.id} != null" type="button"
+                  class = "btn btn-primary">수정</button>
+          <button th:if="${article.id} == null" type="button"
+                  class = "btn btn-success">등록</button>
         </article>
 
       </div>
@@ -37,6 +39,6 @@
     </div>
 
 </div>
-
+<script src ="/js/article.js"></script>
 </body>
 </html>
