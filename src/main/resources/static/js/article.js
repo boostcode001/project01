@@ -6,14 +6,14 @@
 // {2} async ~ await (비동기 처리를 동기처럼 코딩)
 
 //Routing / Router(web) vs Router(network hardware)
-//http protocol 공부하기 (기발고사 문제2)
+//http protocol 기술하시오 (기발고사 문제2)
 
 //[7-6]Update (블로그 수정)
 const modifyButton = document.getElementById('modify-btn');
 
 if(modifyButton){
     modifyButton.addEventListener('click',event=>{
-        let params = new URL URLSearchRarams(location.search);
+        let params = new URLSearchRarams(location.search);
         let id = params.get('id');
 
         fetch(`/api/articles/${id}`,{
@@ -77,20 +77,48 @@ if (deleteButton) {
             .then(() => {
                 alert('삭제가 완료되었습니다.');
                 location.replace('/articles');
-            }); // then() method
+            }) // then() method
+            .catch(error => {
+                // 오류를 처리하는 코드 (오류 발생 시)
+                alert('삭제가 실패했습니다.');
+                location.replace('/articles');
+            }); // catch() method
     }); // addEventListener() method
 } // if statement
 
 
 
-//[기말고사 문제3]--> HTML5/JavaScript
-//lacation.href
-//location.replace 에 대하여 기술
-
-//[기말고사 문제4]-->JSP
-//redirect 와 forward 차이점 기술
-
 /*
+//[기말고사 문제3]--> HTML5/JavaScript
+Database -> R(조회-전체목록조회,한건조회)
+lacation.href 와 location.replace 에 대하여 기술
+lacation.href:
+property, 이것을 호출하면, 호출한 page로 이동.
+location.replace
+method(), Web Browser History에 있는 가장 최근의 이전 page로 이동.
+뒤로가기로 location.replace()를 호출한 page로 갈 수 있도록
+-------------------------------------------------
+
+[기말고사 문제4]-->JSP
+redirect 와 forward 차이점 기술
+redirect
+Client(Browser)의 request에 의해 Database(CUD)가 발생하는 작업에 적용.
+forward
+Client(Browser)의 request에 의해 Database의 변화가 생기지 않는(R)작업에 적용.
+
+참고[1]
+(1) Function Declaration(함수 선언식)
+(2) Function Expression(함수표현식)
+(3) Arrow Function(화살표 함수)
+
+Functional Programming : Scala
+C++ --> Rust
+
+//[Java]
+Lambda Expression(람다 표현식):->
+
+Regular Expression(정규 표현식)
+
 comparision Operator --> return boolean (true/false)
 >(gt),<(lt),<=,>=,==,===
 const smu01 = '333';    //string

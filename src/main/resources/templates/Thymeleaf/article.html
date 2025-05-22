@@ -29,8 +29,11 @@
         <section class = "mb-5">
           <p class="fs-5 mb-4" th:text="${article.content}"></p>
         </section>
-        <button type="button" id="modify-btn" class = "btn btn-primary"
-        th:onclick="|location.href='@{/}'|">
+        <!--[기말고사 05]
+        querystring에 대해 기술
+        -->
+        <button type="button" id="modify-btn" class = "btn btn-primary btn-sm"
+        th:onclick="|location.href='@{/new-article?id={articleId}(articleId=${article.id})}'|">
           수정</button>  <!-- 11-1 1:58 --><!--뷰어에서 제일 에러가 많이 남-->
 
         <button type="button" id = "delete-btn"
@@ -40,6 +43,6 @@
   </div>
 </div>
 
-<script src="js/articles.js"></script>
+<script src="/js/article.js"></script>
 </body>
 </html>
