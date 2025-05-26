@@ -6,11 +6,13 @@ package org.smart03.project01.dto;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
+import lombok.Setter;
 import org.smart03.project01.domain.Article;
 
 @AllArgsConstructor
 @NoArgsConstructor
 @Getter
+@Setter
 
 public class AddArticleListRequest {
   private String title;

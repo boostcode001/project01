@@ -24,14 +24,18 @@
                    id = "title"th:value="${article.title}">
           </header>
           <section class="mb-5">
-            <textarea class="form-control h-25" rows="10" placeholder="컨텐츠를 입력하세요..." id="content" th:text="${article.content}">
-
-            </textarea>
+            <textarea class="form-control h-25" rows="10" placeholder="컨텐츠를 입력하세요..." id="content" th:text="${article.content}"></textarea>
           </section>
+
+
           <button th:if="${article.id} != null" type="button"
-                  class = "btn btn-primary">수정</button>
+                  id="modify-btn"
+                  class="btn btn-primary">수정</button>
+
           <button th:if="${article.id} == null" type="button"
-                  class = "btn btn-success">등록</button>
+                  id="create-btn"
+                  class="btn btn-success">등록</button>
+
         </article>
 
       </div>
